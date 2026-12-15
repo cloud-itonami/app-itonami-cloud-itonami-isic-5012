@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-501-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5012",
+  "ontologySha256": "5b0fc82aacfdec77d16e15ea07644efca91e29cb0602b87da82b0ee41b38ca84",
+  "ontologyMetadataSha256": "ced8705d48c894e0b307b3d843d7c805e793a0d855023085c3cb4c7392240863",
+  "sdkTreeSha256": "27c223edb5a59d3d65468d2fd2236c6946e75d0553facf730acb8ea455a30391",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "97d12ee9f905a72e322c284ca51e1a99eed3c8de132ceaaab903c1bc5024551f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "371496acf7ba193ac9ad40cd5ad47cb8635163c5a59761f196de12bbcca9b1a7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "82035b983659f0845547a759e407dcc659f855938be5eba5d6dd7acc54602f0e"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyContractor.ts",
+      "sha256": "470c7b56a27b15256a3105262816ed48991b38a7c19e5975c4cad2af996e4649"
+    },
+    {
+      "path": "sdk/ontology/actions/fileCargoManifest.ts",
+      "sha256": "50989f05bd3598104032da54a162cec40933d2290d5eb74ef5b7db0245a6c1f1"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSeaworthinessConcern.ts",
+      "sha256": "59b87ebc047833794c3bb34d87d1f7859d3cb2d18de448d8f3805c1cfddfdc5a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVessel.ts",
+      "sha256": "d1067fd955fa84a44933f28861473a24a0f2fb00ccf12cdeae4c00458b325d5d"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveConcern.ts",
+      "sha256": "a8e9e61c713de35d31fadc92f856fb72dc0fe91d5504e0a7aaab8d03f810ff82"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleVoyage.ts",
+      "sha256": "f6a3e145eaefd1098d7d1a50dff18b6a30c3a3a70c72bb7343ccbb0e6e2bbb20"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "bbc8fd1a8916731867f441c57ad255406aa30645822a9aa04a6008e4c03974d3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "508992153232a31b2dc4680c4e4ec338052fe2b65c3ae473fdf388ff8108a346"
+    },
+    {
+      "path": "sdk/ontology/objects/CargoManifest.ts",
+      "sha256": "1773927a25e20dddcb910d8bbfe480c65c0f1a8d7b0dee29b927aa1b386e082d"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceContractor.ts",
+      "sha256": "d1fc289b04170e1d8c689c4b50477b0a37ae81bd8a6d3ec580d36b6abca8b188"
+    },
+    {
+      "path": "sdk/ontology/objects/PortBerth.ts",
+      "sha256": "4dd10f425576a92bc4ff94f55ebdccaf9641a043fc176558c0e777a0debfe44c"
+    },
+    {
+      "path": "sdk/ontology/objects/SeaworthinessConcern.ts",
+      "sha256": "125468d54ab41d3daea9e3ebf16b11cf502582dd9381df0093b40646516e9398"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselRecord.ts",
+      "sha256": "7c9fa715f0d7b92b5b8220855d6eacc7cda934934278768b3f76663ccd0b1e19"
+    },
+    {
+      "path": "sdk/ontology/objects/VoyageSchedule.ts",
+      "sha256": "c6ef6dedef736dd89e41fc013f07fe3d63a7710495a0e3d5acdc51416b137af3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
