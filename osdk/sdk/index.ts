@@ -1,23 +1,16 @@
-export {
-  certifyContractor,
-  fileCargoManifest,
-  flagSeaworthinessConcern,
-  registerVessel,
-  resolveConcern,
-  scheduleVoyage,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CargoManifest,
-  MaintenanceContractor,
-  PortBerth,
-  SeaworthinessConcern,
-  VesselRecord,
-  VoyageSchedule,
+  RepositoryAnchor,
+  Isic5012ConceptNode,
+  Isic5012CrosswalkEdge,
+  Isic5012Receipt,
+  Isic5012SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
