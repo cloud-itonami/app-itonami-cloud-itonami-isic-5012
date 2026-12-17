@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VesselRecord } from './VesselRecord.js';
+import type { Isic5012SchemeEntry } from './Isic5012SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SeaworthinessConcern {
+export namespace Isic5012Receipt {
   export type PropertyKeys =
-    | 'concernType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reportedDate'
-    | 'resolutionNotes'
-    | 'resolved'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly concernedVessel: $SingleLinkAccessor<VesselRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5012SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace SeaworthinessConcern {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace SeaworthinessConcern {
     /**
      *   property status: active
      *
-     *   display name: 'ReportedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionNotes'
+     *   display name: 'ReceiptId'
      */
-    readonly resolutionNotes: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RootCid'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SeaworthinessConcern {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SeaworthinessConcern, SeaworthinessConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5012Receipt, Isic5012Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SeaworthinessConcern.Props = keyof SeaworthinessConcern.Props,
-  > = $Osdk.Instance<SeaworthinessConcern, OPTIONS, K>;
+    K extends keyof Isic5012Receipt.Props = keyof Isic5012Receipt.Props,
+  > = $Osdk.Instance<Isic5012Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SeaworthinessConcern.Props = keyof SeaworthinessConcern.Props,
+    K extends keyof Isic5012Receipt.Props = keyof Isic5012Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SeaworthinessConcern extends $ObjectTypeDefinition {
+export interface Isic5012Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SeaworthinessConcern';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5012Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SeaworthinessConcern.ObjectSet;
-    props: SeaworthinessConcern.Props;
-    linksType: SeaworthinessConcern.Links;
-    strictProps: SeaworthinessConcern.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SeaworthinessConcern';
-    description: 'A flagged safety or compliance concern related to vessel seaworthiness or cargo safety.';
-    displayName: 'Seaworthiness Concern';
+    objectSet: Isic5012Receipt.ObjectSet;
+    props: Isic5012Receipt.Props;
+    linksType: Isic5012Receipt.Links;
+    strictProps: Isic5012Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5012Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5012.';
+    displayName: 'ISIC-5012 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface SeaworthinessConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concernedVessel: $ObjectMetadata.Link<VesselRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5012SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernType'
+       *   display name: 'CanonicalTargetId'
        */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface SeaworthinessConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface SeaworthinessConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionNotes'
+       *   display name: 'ReceiptId'
        */
-      resolutionNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RootCid'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SeaworthinessConcern extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SeaworthinessConcern';
+    rid: 'ri.Isic5012Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SeaworthinessConcern = {
+export const Isic5012Receipt = {
   type: 'object',
-  apiName: 'SeaworthinessConcern',
+  apiName: 'Isic5012Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SeaworthinessConcern',
+    rid: 'ri.Isic5012Receipt',
   },
-} satisfies SeaworthinessConcern & { internalDoNotUseMetadata: { rid: string } } as SeaworthinessConcern;
+} satisfies Isic5012Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5012Receipt;

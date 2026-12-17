@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VesselRecord } from './VesselRecord.js';
+import type { Isic5012ConceptNode } from './Isic5012ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CargoManifest {
+export namespace Isic5012CrosswalkEdge {
   export type PropertyKeys =
-    | 'cargoDescription'
-    | 'cargoWeightTonnes'
-    | 'containerCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardousMaterialFlag'
-    | 'manifestDate'
-    | 'manifestNumber'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carryingVessel: $SingleLinkAccessor<VesselRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5012ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CargoDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cargoDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CargoWeightTonnes'
+     *   display name: 'ConceptNodeId'
      */
-    readonly cargoWeightTonnes: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContainerCount'
-     */
-    readonly containerCount: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +58,15 @@ export namespace CargoManifest {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace CargoManifest {
     /**
      *   property status: active
      *
-     *   display name: 'HazardousMaterialFlag'
+     *   display name: 'MappingRelation'
      */
-    readonly hazardousMaterialFlag: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly manifestNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CargoManifest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CargoManifest, CargoManifest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5012CrosswalkEdge, Isic5012CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CargoManifest.Props = keyof CargoManifest.Props,
-  > = $Osdk.Instance<CargoManifest, OPTIONS, K>;
+    K extends keyof Isic5012CrosswalkEdge.Props = keyof Isic5012CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5012CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CargoManifest.Props = keyof CargoManifest.Props,
+    K extends keyof Isic5012CrosswalkEdge.Props = keyof Isic5012CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CargoManifest extends $ObjectTypeDefinition {
+export interface Isic5012CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CargoManifest';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5012CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CargoManifest.ObjectSet;
-    props: CargoManifest.Props;
-    linksType: CargoManifest.Links;
-    strictProps: CargoManifest.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CargoManifest';
-    description: 'A manifest document listing cargo items loaded onto a vessel for a specific voyage.';
-    displayName: 'Cargo Manifest';
+    objectSet: Isic5012CrosswalkEdge.ObjectSet;
+    props: Isic5012CrosswalkEdge.Props;
+    linksType: Isic5012CrosswalkEdge.Links;
+    strictProps: Isic5012CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5012CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5012 concepts to external registries.';
+    displayName: 'ISIC-5012 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface CargoManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carryingVessel: $ObjectMetadata.Link<VesselRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic5012ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CargoDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      cargoDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CargoWeightTonnes'
+       *   display name: 'ConceptNodeId'
        */
-      cargoWeightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContainerCount'
-       */
-      containerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +193,15 @@ export interface CargoManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface CargoManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardousMaterialFlag'
+       *   display name: 'MappingRelation'
        */
-      hazardousMaterialFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      manifestNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CargoManifest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CargoManifest';
+    rid: 'ri.Isic5012CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CargoManifest = {
+export const Isic5012CrosswalkEdge = {
   type: 'object',
-  apiName: 'CargoManifest',
+  apiName: 'Isic5012CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CargoManifest',
+    rid: 'ri.Isic5012CrosswalkEdge',
   },
-} satisfies CargoManifest & { internalDoNotUseMetadata: { rid: string } } as CargoManifest;
+} satisfies Isic5012CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5012CrosswalkEdge;
